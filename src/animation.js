@@ -1,0 +1,2 @@
+export function animatePlayer(player,stride,running,strength){player.legs.forEach((l,i)=>l.rotation.x=Math.sin(stride+i*Math.PI)*(running?.85:.55)*Math.min(1,strength*2));player.arms.forEach((l,i)=>l.rotation.x=-Math.sin(stride+i*Math.PI)*(running?.7:.35)*Math.min(1,strength*2));player.b.rotation.x=running?.13:0;player.b.position.y=running?Math.abs(Math.sin(stride))*.09:0}
+export function stopPlayer(player){[...player.legs,...player.arms].forEach(l=>l.rotation.x=0);player.b.rotation.x=0;player.b.position.y=0;}
