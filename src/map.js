@@ -10,7 +10,7 @@ for(const x of [-10.5,10.5,-1,1])box(.13,.02,390,0xcbd0c7,x,.07,0);
 solid(1.1,.85,202,0xa7aaa5,0,.45,-94);solid(1.1,.85,174,0xa7aaa5,0,.45,108);
 for(let z=-185;z<190;z+=5)for(const x of [-12,12]){if(z> -45&&z<160)continue;solid(.2,.8,5,0xa4aeae,x,.4,z)}
 function pad(label,x,z,w=22,d=20){box(w,.06,d,0x899184,x,.04,z);sign(label,x,z)}
-pad('자원대기소',-24,145);pad('이송차량 대기',24,145);pad('긴급구조통제단',-24,40);tent(-24,40);pad('임시의료소',24,8);tent(24,8);pad('환자집결지',24,-23);pad('의료소 후보지',-24,8);pad('환자 탑승구역',15,22,7,14);
+pad('자원대기소',-24,145);pad('이송차량 대기',24,145);pad('지휘본부',-24,40);tent(-24,40);pad('임시의료소',24,8);tent(24,8);pad('환자집결지',24,-23);pad('의료소 후보지',-24,8);pad('환자 탑승구역',15,22,7,14);
 function line(z,label){for(let x=2;x<12;x+=2){cyl(0,.35,.7,0xe98a35,x,.35,z);box(.5,.08,.5,0xe6e2cf,x,.02,z)}sign(label,7,z)}
 line(110,'2차 통제선');line(-45,'1차 통제선');sign('비상 회차구간',0,14);
 const slope=new T.BufferGeometry();const vertices=[],indices=[];for(let i=0;i<=30;i++){const z=-152+i*4;for(let j=0;j<=5;j++){const x=15+j*4;vertices.push(x,j*.48,z)}}for(let i=0;i<30;i++)for(let j=0;j<5;j++){const a=i*6+j;indices.push(a,a+6,a+1,a+1,a+6,a+7)}slope.setAttribute('position',new T.Float32BufferAttribute(vertices,3));slope.setIndex(indices);slope.computeVertexNormals();const hill=new T.Mesh(slope,new T.MeshStandardMaterial({color:0x91856e,roughness:1,side:T.DoubleSide}));hill.receiveShadow=true;scene.add(hill);
