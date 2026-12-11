@@ -11,8 +11,8 @@ export const anchors = [
 export function patientAt(minutes) {
  if(!Number.isFinite(minutes)) throw new TypeError('Invalid time');
  const t=Math.max(0,Math.min(60,minutes));
- const a=anchors.findLast(x=>x[0]<=t), b=anchors.find(x=>x[0]>t)||a;
+ const a=anchors.filter(x=>x[0]<=t).slice(-1)[0], b=anchors.find(x=>x[0]>t)||a;
  const f=a===b?0:(t-a[0])/(b[0]-a[0]);
  const val=(i,d=0)=>a[i]===null?null:b[i]===null?a[i]:Number((a[i]+(b[i]-a[i])*f).toFixed(d));
- return {minutes:t,sbp:val(1),dbp:val(2),hr:val(3),rr:val(4),spo2:val(5),temperature:t>=30?null:val(6,1),gcs:a[7]+a[8]+a[9],gcsComponents:a.slice(7),arrest:t>=30,death:null,pulse:t>=30?'absent':t>=25?'weak irregular':'present',breathing:t>=30?'no normal breathing':t>=25?'irregular':'present'};
+ return {minutes:t,sbp:val(1),dbp:val(2),hr:val(3),rr:val(4),spo2:val(5),spo2Actual:t<20?val(5):null,spo2Reliability:t>=25?'unavailable':t>=15?'unstable':'normal',temperature:t>=30?null:val(6,1),gcs:a[7]+a[8]+a[9],gcsComponents:a.slice(7),arrest:t>=30,death:null,pulse:t>=30?'absent':t>=25?'weak irregular':'present',breathing:t>=30?'no normal breathing':t>=25?'irregular':'present'};
 }
